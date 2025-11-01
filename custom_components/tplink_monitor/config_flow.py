@@ -2,7 +2,11 @@ import logging
 import voluptuous as vol
 from homeassistant import config_entries
 from homeassistant.core import callback
-from .const import DOMAIN, CONF_SCAN_INTERVAL, CONF_MTU, CONF_IP, CONF_USERNAME, CONF_PASSWORD
+from .const import (
+    DOMAIN, CONF_SCAN_INTERVAL, CONF_MTU, CONF_IP, CONF_USERNAME, CONF_PASSWORD,
+    CONF_POE_MONITORING, CONF_PORT_CONTROL, CONF_POE_SCAN_INTERVAL,
+    DEFAULT_SCAN_INTERVAL, DEFAULT_MTU, DEFAULT_POE_SCAN_INTERVAL
+)
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -35,8 +39,11 @@ class TPLinkConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 vol.Required(CONF_IP): str,
                 vol.Required(CONF_USERNAME): str,
                 vol.Required(CONF_PASSWORD): str,
-                vol.Optional(CONF_SCAN_INTERVAL, default=15): int,
-                vol.Optional(CONF_MTU, default=1500): int,
+                vol.Optional(CONF_SCAN_INTERVAL, default=DEFAULT_SCAN_INTERVAL): int,
+                vol.Optional(CONF_MTU, default=DEFAULT_MTU): int,
+                vol.Optional(CONF_POE_MONITORING, default=False): bool,
+                vol.Optional(CONF_PORT_CONTROL, default=False): bool,
+                vol.Optional(CONF_POE_SCAN_INTERVAL, default=DEFAULT_POE_SCAN_INTERVAL): int,
             }),
             errors=errors,
         )
@@ -63,7 +70,10 @@ class TPLinkOptionsFlowHandler(config_entries.OptionsFlow):
         return self.async_show_form(
             step_id="init",
             data_schema=vol.Schema({
-                vol.Optional(CONF_SCAN_INTERVAL, default=self.entry.options.get(CONF_SCAN_INTERVAL, 15)): int,
-                vol.Optional(CONF_MTU, default=self.entry.options.get(CONF_MTU, 1500)): int,
+                vol.Optional(CONF_SCAN_INTERVAL, default=self.entry.options.get(CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL)): int,
+                vol.Optional(CONF_MTU, default=self.entry.options.get(CONF_MTU, DEFAULT_MTU)): int,
+                vol.Optional(CONF_POE_MONITORING, default=self.entry.options.get(CONF_POE_MONITORING, False)): bool,
+                vol.Optional(CONF_PORT_CONTROL, default=self.entry.options.get(CONF_PORT_CONTROL, False)): bool,
+                vol.Optional(CONF_POE_SCAN_INTERVAL, default=self.entry.options.get(CONF_POE_SCAN_INTERVAL, DEFAULT_POE_SCAN_INTERVAL)): int,
             }),
         )

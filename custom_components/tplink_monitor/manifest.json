@@ -1,12 +1,12 @@
 {
   "domain": "tplink_monitor",
   "name": "TP-Link Switch Bandwidth Monitor",
-  "codeowners": ["@bairnhard"],
+  "codeowners": ["@bcbrosius"],
   "config_flow": true,
   "dependencies": [],
-  "documentation": "https://github.com/bairnhard/ha-tplink-monitor",
+  "documentation": "https://github.com/cbrosius/ha-tplink-monitor",
   "iot_class": "local_polling",
-  "issue_tracker": "https://github.com/bairnhard/ha-tplink-monitor/issues",
+  "issue_tracker": "https://github.com/cbrosius/ha-tplink-monitor/issues",
   "requirements": ["requests", "beautifulsoup4"],
-  "version": "1.0.1"
+  "version": "1.0.2"
 }

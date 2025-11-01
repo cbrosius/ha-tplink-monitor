@@ -9,7 +9,7 @@ A Home Assistant integration to monitor bandwidth usage on TP-Link Easy Smart Sw
 
 ## Installation via HACS
 1. Go to **HACS → Integrations → Custom Repositories**  
-2. Add `https://github.com/bairnhard/ha-tplink-monitor` as an **Integration**  
+2. Add `https://github.com/cbrosius/ha-tplink-monitor` as an **Integration**  
 3. Search for **"TP-Link Switch Bandwidth Monitor"** and install it  
 4. Restart Home Assistant  
 5. Add the integration from **Settings → Integrations**  
